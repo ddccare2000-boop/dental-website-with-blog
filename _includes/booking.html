@@ -1,0 +1,68 @@
+{%- assign c = site.data.clinic -%}
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- else -%}{%- assign hi = false -%}{%- endif -%}
+{%- capture hm -%}{%- include range-hi.html from=c.hours.morning_open to=c.hours.morning_close -%}{%- endcapture -%}
+{%- capture he -%}{%- include range-hi.html from=c.hours.evening_open to=c.hours.evening_close -%}{%- endcapture -%}
+<section class="booking" id="book" tabindex="-1" aria-labelledby="book-title">
+<div class="wrap booking-grid">
+<div class="booking-intro">
+<h2 id="book-title">{% if hi %}समय लें{% else %}Book a visit{% endif %}</h2>
+<p class="visit-choice" data-selection hidden>{% include icon.html name="calendar" %}<span></span></p>
+<p>{% if hi %}WhatsApp में मैसेज भेजें। क्लिनिक के जवाब के बाद ही आपका समय पक्का होगा।{% else %}Send your request in WhatsApp. Your appointment is confirmed when the clinic replies with a time.{% endif %}</p>
+<p>{% include visit-cost.html xray=true %}</p>
+<p>{% if hi %}फ़ोन पर बात करने के लिए{% else %}Prefer to talk? Call{% endif %} <a href="tel:{{ c.phone_link }}">{{ c.phone }}</a>{% if hi %} पर फ़ोन करें।{% else %}.{% endif %}</p>
+<p class="urgent-contact">{% if hi %}तुरंत मदद चाहिए? WhatsApp के जवाब का इंतज़ार न करें। <a href="contact.html#urgent">इमरजेंसी में क्या करें</a>{% else %}Need urgent help? Don’t wait for a WhatsApp reply. <a href="contact.html#urgent">Get emergency help</a>{% endif %}</p>
+<div class="preview" data-preview hidden>
+<p class="preview-label">{% if hi %}आपका WhatsApp मैसेज{% else %}Your WhatsApp message{% endif %}</p>
+<p class="bubble" data-preview-text></p>
+</div>
+</div>
+<p data-booking-fallback><a class="button button-wa" href="https://wa.me/{{ c.whatsapp }}?text={% if hi %}{{ 'नमस्ते, मुझे दाँत दिखाने हैं। कृपया समय बताएँ।' | url_encode | replace: "+", "%20" }}{% else %}{{ 'Hello, I would like to book an appointment.' | url_encode | replace: "+", "%20" }}{% endif %}" rel="noreferrer">{% include icon.html name="whatsapp" %}{% if hi %}WhatsApp पर समय पूछें{% else %}Request a visit on WhatsApp{% endif %}</a></p>
+<form class="booking-form" action="https://wa.me/{{ c.whatsapp }}" method="get" target="_blank" rel="noreferrer" hidden data-booking data-whatsapp="{{ c.whatsapp }}" data-closed="{{ c.hours.closed_day }}" data-times="{% include times.html %}">
+<div class="field">
+<label for="bk-name">{% if hi %}आपका नाम{% else %}Your name{% endif %}</label>
+<input id="bk-name" type="text" autocomplete="name" maxlength="80" required data-f="name">
+</div>
+<div class="field">
+<label for="bk-treatment">{% if hi %}किस इलाज के लिए आना है?{% else %}What do you need help with?{% endif %}</label>
+<select id="bk-treatment" data-f="treatment">
+<option data-treatment="consultation">{% if hi %}पता नहीं, जाँच करवानी है{% else %}I'm not sure, I need a check-up{% endif %}</option>
+{%- for p in site.data.prices %}{% unless p.id == "consultation" %}
+<option data-treatment="{{ p.id }}"{% if page.price_id == p.id %} selected{% endif %}>{% if hi %}{{ p.name_hi }}{% else %}{{ p.name }}{% endif %}</option>
+{%- endunless %}{% endfor %}
+<option>{% if hi %}बच्चे के दाँत{% else %}Child's teeth{% endif %}</option>
+<option>{% if hi %}दाँत में दर्द{% else %}Toothache{% endif %}</option>
+</select>
+</div>
+<div class="day-group">
+<fieldset class="field" data-day-choice hidden>
+<legend>{% if hi %}किस दिन आना चाहेंगे?{% else %}Which day suits you?{% endif %}</legend>
+<div class="chips" data-days></div>
+</fieldset>
+<div class="field" data-date-field>
+<label for="bk-day">{% if hi %}तारीख़ चुनें{% else %}Choose a date{% endif %}</label>
+<input id="bk-day" type="date" data-f="day" disabled aria-describedby="bk-day-error">
+</div>
+<p class="field-error" id="bk-day-error" data-day-error role="alert" hidden></p>
+</div>
+<fieldset class="field">
+<legend>{% if hi %}कौन-सा समय ठीक रहेगा?{% else %}What time suits you?{% endif %}</legend>
+<div class="chips chips-time">
+<label class="chip"><input type="radio" name="when" value="" data-f="when" checked><span><b>{% if hi %}कोई भी समय{% else %}Any time{% endif %}</b></span></label>
+<label class="chip"><input type="radio" name="when" value="{% if hi %}{{ hm }}{% else %}Morning{% endif %}" data-f="when" data-session="0"><span>{% if hi %}{% include chip-hi.html range=hm %}{% else %}<b>Morning</b> {% include time.html t=c.hours.morning_open %}–{% include time.html t=c.hours.morning_close %}{% endif %}</span></label>
+<label class="chip"><input type="radio" name="when" value="{% if hi %}{{ he }}{% else %}Evening{% endif %}" data-f="when" data-session="1"><span>{% if hi %}{% include chip-hi.html range=he %}{% else %}<b>Evening</b> {% include time.html t=c.hours.evening_open %}–{% include time.html t=c.hours.evening_close %}{% endif %}</span></label>
+</div>
+</fieldset>
+<div class="field">
+<label for="bk-note">{% if hi %}कुछ और बताना चाहें?{% else %}Anything we should know?{% endif %} <span class="optional">{% if hi %}ज़रूरी नहीं{% else %}Optional{% endif %}</span></label>
+<span class="field-note" id="bk-hint">{% if hi %}यहाँ निजी मेडिकल जानकारी न लिखें। आगे बढ़ने पर फ़ॉर्म की जानकारी WhatsApp को मिलेगी।{% else %}Leave out private medical details. Continuing shares these fields with WhatsApp.{% endif %}</span>
+<textarea id="bk-note" aria-describedby="bk-hint" rows="3" maxlength="600" data-f="note"></textarea>
+</div>
+<details class="mobile-preview">
+<summary>{% if hi %}अपना मैसेज देखें{% else %}Review your message{% endif %}</summary>
+<p class="bubble" data-preview-text></p>
+</details>
+<button class="button button-wa" type="submit">{% include icon.html name="whatsapp" %}{% if hi %}WhatsApp पर आगे बढ़ें{% else %}Continue on WhatsApp{% endif %}</button>
+<p class="form-status" role="status" data-status></p>
+</form>
+</div>
+</section>

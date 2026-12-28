@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- else -%}{%- assign hi = false -%}{%- endif -%}
+<article>
+<header class="wrap page-head{% if page.art %} has-art{% endif %}">
+{%- if page.art %}
+<div class="niche">{% include art.html name=page.art %}</div>
+{%- endif %}
+<p class="crumb">{% if hi %}<a href="index.html#hi-guides">हिन्दी में सभी गाइड</a>{% else %}<a href="blog.html">All guides</a>{% endif %}</p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.summary }}</p>
+<p class="byline">{% if hi %}यह जानकारी <a href="about.html">{{ site.data.clinic.name_hi }}</a> की ओर से है{% else %}Published by <a href="about.html">{{ site.data.clinic.name }}</a>{% endif %}</p>
+{%- if page.checked_by %}
+<p class="checked">{% if hi %}जाँच:{% else %}Checked by{% endif %} {{ page.checked_by }}{% if page.checked_on %}, {{ page.checked_on }}{% endif %}</p>
+{%- endif %}
+</header>
+<div class="wrap with-side">
+{% include on-this-page.html body=content %}
+<div class="prose">
+{% include with-ids.html body=content %}
+{% include faqs.html %}
+{%- if page.sources %}
+<div class="sources">
+<h2>{% if hi %}स्रोत (अंग्रेज़ी में){% else %}Sources{% endif %}</h2>
+<ul>
+{%- for s in page.sources %}
+<li><a href="{{ s.url }}">{{ s.name }}</a></li>
+{%- endfor %}
+</ul>
+</div>
+{%- endif %}
+{%- if page.related %}
+<h2>{% if hi %}यह भी पढ़ें{% else %}Read next{% endif %}</h2>
+<ul class="link-list">
+{%- for r in page.related %}{% for p in site.pages %}{% if p.name == r and p.lang == page.lang %}
+<li><a href="{{ p.name }}">{{ p.title }}</a></li>
+{%- endif %}{% endfor %}{% endfor %}
+</ul>
+{%- endif %}
+</div>
+</div>
+</article>
+{% if hi %}{% include schema-crumbs.html name="गाइड" page="#hi-guides" %}{% else %}{% include schema-crumbs.html name="Guides" page="blog.html" %}{% endif %}
+{% include booking.html %}

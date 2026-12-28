@@ -1,0 +1,74 @@
+---
+layout: default
+lang: hi
+title: हमारे डॉक्टर
+seo_title: डॉ. रोहित और डॉ. स्वाति स्वामी, बीकानेर
+description: बीकानेर में ईदगाह बारी के पास दीक्षा डेंटल केयर के दोनों डॉक्टरों से मिलें, और जानें कि वे कौन-से उपकरण इस्तेमाल करते हैं।
+clinic_schema: true
+---
+{%- assign c = site.data.clinic -%}
+<div class="wrap page-head">
+<h1>हमारे डॉक्टर</h1>
+<p class="lead">दीक्षा डेंटल केयर को डॉ. रोहित स्वामी और डॉ. स्वाति स्वामी मिलकर चलाते हैं, इसलिए ज़्यादातर इलाज यहीं हो जाता है और आपको दूसरे क्लिनिक नहीं जाना पड़ता।</p>
+</div>
+<div class="wrap page-body doctors">
+<section class="doctor">
+<div class="doctor-photo"><span class="frame"><img src="../assets/img/dr-rohit-swami.webp" alt="डॉ. रोहित स्वामी, डेंटल चेयर के पास" width="580" height="725"></span></div>
+<div class="stack">
+<h2>{{ c.doctors[0].name_hi }}</h2>
+<p>{{ c.doctors[0].title_hi }}</p>
+{% assign d = c.doctors[0] %}{% include doctor-facts.html d=d %}
+<p>डॉ. रोहित का मुख्य काम रूट कैनाल, डेंटल इम्प्लांट, दाँत निकालना और मुश्किल मामलों में दाँत दोबारा बनाना है।</p>
+<p>रूट कैनाल में दाँत की सफ़ाई के लिए लचीली रोटरी फ़ाइलें, और हर नली नापने के लिए इलेक्ट्रॉनिक एपेक्स लोकेटर इस्तेमाल होता है।</p>
+<ul class="link-list">
+<li><a href="rct.html">रूट कैनाल</a></li>
+<li><a href="implant.html">डेंटल इम्प्लांट</a></li>
+<li><a href="extraction.html">दाँत निकालना</a></li>
+</ul>
+</div>
+</section>
+<section class="doctor">
+<div class="doctor-photo"><span class="frame"><img src="../assets/img/dr-swati-swami.webp" alt="डॉ. स्वाति स्वामी, इलाज के कमरे में" width="480" height="600"></span></div>
+<div class="stack">
+<h2>{{ c.doctors[1].name_hi }}</h2>
+<p>{{ c.doctors[1].title_hi }}</p>
+{% assign d = c.doctors[1] %}{% include doctor-facts.html d=d %}
+<p>डॉ. स्वाति का मुख्य काम कैप, ब्रिज, नक़ली दाँत, पूरे मुँह का इलाज, ब्रेसेस और क्लियर अलाइनर है।</p>
+<p>हर इलाज में कोशिश यही रहती है कि दाँत असली जैसे दिखें और चबाते समय ठीक लगें।</p>
+<ul class="link-list">
+<li><a href="braces.html">ब्रेसेस और अलाइनर</a></li>
+<li><a href="denture.html">नक़ली दाँत (डेंचर)</a></li>
+<li><a href="full-mouth-rehabilitation.html">पूरे मुँह का इलाज</a></li>
+</ul>
+</div>
+</section>
+</div>
+<section class="section band" aria-labelledby="hi-work">
+<div class="wrap">
+<h2 id="hi-work">हम कैसे काम करते हैं</h2>
+<ul class="points">
+<li><span class="niche">{% include art.html name="cost" %}</span><div><strong>ख़र्च पहले से पता होता है</strong>इलाज शुरू होने से पहले हम आपसे ख़र्च तय करते हैं। क़िस्तों में देने के बारे में हमसे पूछें।</div></li>
+<li><span class="niche">{% include art.html name="choices" %}</span><div><strong>हम सारे तरीक़े समझाते हैं</strong>सस्ते तरीक़े भी, और यह भी कि रुकने से क्या होगा।</div></li>
+<li><span class="niche">{% include art.html name="sterile" %}</span><div><strong>औज़ारों की सफ़ाई</strong>हर मरीज़ के बाद औज़ार ऑटोक्लेव में जाते हैं, और जहाँ हो सके, हम एक बार इस्तेमाल होने वाली चीज़ें लेते हैं।</div></li>
+<li><span class="niche">{% include art.html name="urgent" %}</span><div><strong>इमरजेंसी पहले देखी जाती है</strong>तेज़ दर्द, सूजन या टूटा दाँत हो, तो हमें फ़ोन करें।</div></li>
+</ul>
+</div>
+</section>
+<section class="section" aria-labelledby="hi-tools">
+<div class="wrap split">
+<figure class="room"><img src="../assets/img/dr-swati-swami-clinic.webp" alt="डॉ. स्वाति स्वामी इलाज के कमरे में, डेंटल चेयर और लैंप के पास" width="1200" height="900" loading="lazy"><figcaption>दीक्षा डेंटल केयर में इलाज का कमरा।</figcaption></figure>
+<div>
+<h2 id="hi-tools">हमारे उपकरण</h2>
+<ul class="tools">
+<li><strong>डिजिटल एक्स-रे (RVG)</strong> तस्वीर तुरंत दिखाता है, और इसमें फ़िल्म वाले एक्स-रे से कम रेडिएशन लगता है।</li>
+<li><strong>इलेक्ट्रॉनिक एपेक्स लोकेटर</strong> जड़ की हर नली की लंबाई नापता है।</li>
+<li><strong>रोटरी निकल-टाइटेनियम फ़ाइलें</strong> जड़ की नलियों को साफ़ करके आकार देती हैं।</li>
+<li><strong>अल्ट्रासोनिक स्केलर</strong> जमी हुई सख़्त परत को बिना खुरचे ढीला करता है।</li>
+<li><strong>LED क्योरिंग लाइट</strong> दाँत के रंग की फ़िलिंग को सख़्त करती है।</li>
+<li><strong>सर्जिकल मोटर</strong> इम्प्लांट लगाते समय ज़ोर को क़ाबू में रखती है।</li>
+<li><strong>क्लास B ऑटोक्लेव</strong> हर मरीज़ के बाद औज़ारों को कीटाणु-मुक्त करता है।</li>
+</ul>
+</div>
+</div>
+</section>
+{% include booking.html %}

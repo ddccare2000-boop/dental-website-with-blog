@@ -1,0 +1,25 @@
+{%- comment -%} Links to the headings on a treatment or guide page, and a way to book. A heading with class="no-toc" is left out. Pages marked first_aid hide this on phones, so the advice comes first. Use: include on-this-page.html body=content {%- endcomment -%}
+{%- assign parts = include.body | split: "<h2" -%}
+<aside class="side{% if page.first_aid %} side-wide{% endif %}">
+<nav class="toc" aria-labelledby="toc-title">
+<p class="toc-title" id="toc-title">{% if hi %}इस पेज पर{% else %}On this page{% endif %}</p>
+<ul>
+{%- for part in parts offset:1 %}
+{%- assign attrs = part | split: ">" | first %}
+{%- unless attrs contains "no-toc" %}
+<li><a href="#{% include heading-id.html part=part n=forloop.index %}">{{ part | split: "</h2>" | first | remove_first: attrs | remove_first: ">" | strip_html }}</a></li>
+{%- endunless %}
+{%- endfor %}
+{%- if page.faqs %}
+<li><a href="#faqs-title">{% if hi %}मरीज़ों के सवाल{% else %}Questions patients ask{% endif %}</a></li>
+{%- endif %}
+</ul>
+</nav>
+<div class="side-book">
+{%- if include.price and include.price.per != "" %}
+<p><strong class="side-price">{% if hi %}{% include price-hi.html h=include.price.headline %}{% else %}{{ include.price.headline }}{% endif %}</strong> {% if hi %}{{ include.price.per_hi }}{% else %}{{ include.price.per }}{% endif %}</p>
+{%- endif %}
+<p>{% include visit-cost.html %}</p>
+<p><a class="button button-deep" href="#book">{% if hi %}समय लें{% else %}Book a visit{% endif %}</a></p>
+</div>
+</aside>

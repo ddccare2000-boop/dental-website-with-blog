@@ -1,0 +1,3 @@
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"{% if page.lang == "hi" %}होम{% else %}Home{% endif %}","item":"{{ site.url }}/{% if page.lang == "hi" %}hi/{% endif %}"},{"@type":"ListItem","position":2,"name":{{ include.name | jsonify }},"item":"{{ site.url }}/{% if page.lang == "hi" %}hi/{% endif %}{{ include.page }}"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }}}]}
+</script>

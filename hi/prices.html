@@ -1,0 +1,33 @@
+---
+layout: default
+lang: hi
+title: ख़र्च
+seo_title: बीकानेर में दाँतों के इलाज का ख़र्च
+description: दीक्षा डेंटल केयर, बीकानेर में रूट कैनाल, कैप, फ़िलिंग, नक़ली दाँत, इम्प्लांट और ब्रेसेस के ख़र्च की पूरी सूची।
+---
+<div class="wrap page-head under-card">
+<h1>इलाज का ख़र्च</h1>
+<p class="lead">ये अनुमानित दरें हैं। जाँच के बाद हम आपसे पक्का ख़र्च तय करते हैं, उसके बाद ही इलाज शुरू होता है।</p>
+{% include actions.html text="नमस्ते, मुझे इलाज का ख़र्च पूछना है।" label="WhatsApp पर ख़र्च पूछें" %}
+</div>
+<div class="wrap">
+{% include price-board.html %}
+</div>
+<div class="price-list">
+<div class="wrap">
+{%- for p in site.data.prices %}{% if p.groups %}
+<section class="price-section" id="{{ p.id }}">
+<div class="price-head">
+<span class="niche">{% include art.html name=p.id %}</span>
+<h2>{{ p.name_hi }}</h2>
+{%- if p.page %}
+<p class="price-foot">{% if p.id == "bridge" %}<a href="treatments.html#hi-bridge">ब्रिज के बारे में पढ़ें</a>{% else %}<a href="{{ p.page }}">{% if p.id == "crowns" %}रूट कैनाल के बाद कैप क्यों ज़रूरी है{% else %}इस इलाज के बारे में पढ़ें<span class="visually-hidden">: {{ p.name_hi }}</span>{% endif %}</a>{% endif %}</p>
+{%- endif %}
+<a class="book-price" data-book-treatment="{{ p.id }}" href="#book">समय माँगें<span class="visually-hidden"> · {{ p.name_hi }}</span>{% include icon.html name="arrow" %}</a>
+</div>
+<div class="price-grid">{% include price-groups.html entry=p hide_single=true %}</div>
+</section>
+{%- endif %}{% endfor %}
+</div>
+</div>
+{% include booking.html %}

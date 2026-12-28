@@ -1,0 +1,64 @@
+{%- assign c = site.data.clinic -%}
+{%- assign price = site.data.prices | where: "id", page.price_id | first -%}
+{%- comment -%} Hindi pages live in the hi folder under the same file name. "twin" is the address of the same page in the other language, if there is one. {%- endcomment -%}
+{%- assign hi = false -%}{%- assign root = "" -%}{%- assign twin = "" -%}
+{%- if page.lang == "hi" -%}
+{%- assign hi = true -%}{%- assign root = "../" -%}{%- assign twin = page.url | remove_first: "/hi" -%}
+{%- else -%}
+{%- assign want = page.url | prepend: "/hi" -%}
+{%- for p in site.pages -%}{%- if p.url == want -%}{%- assign twin = want -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ page.lang | default: "en-IN" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == "/404.html" %}
+{%- assign root = "/" -%}{%- assign nav_root = "/" -%}
+{%- endif %}
+{%- capture title -%}{{ page.seo_title | default: page.title }} | {% if hi %}{{ c.name_hi }}{% else %}{{ c.name }}{% endif %}{%- endcapture %}
+{%- capture desc -%}{{ page.description }}{% if price.per and price.per != "" %} {% if hi %}{{ price.name_hi }}: {% include price-hi.html h=price.headline %} ({{ price.per_hi }})।{% else %}{{ price.name }}: {{ price.headline }} ({{ price.per }}).{% endif %}{% endif %}{%- endcapture %}
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- if page.sitemap == false %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- if twin != "" %}
+{%- if hi %}{% assign en_url = twin %}{% assign hi_url = page.url %}{% else %}{% assign en_url = page.url %}{% assign hi_url = twin %}{% endif %}
+<link rel="alternate" hreflang="en-IN" href="{{ site.url }}{{ en_url }}">
+<link rel="alternate" hreflang="hi" href="{{ site.url }}{{ hi_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ en_url }}">
+{%- endif %}
+<meta property="og:locale" content="{% if hi %}hi_IN{% else %}en_IN{% endif %}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ c.name }}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{% if hi %}{{ c.doctors[0].name_hi }} और {{ c.doctors[1].name_hi }}, {{ c.name_hi }}{% else %}{{ c.doctors[0].name }} and {{ c.doctors[1].name }}, {{ c.name }}{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#083e52">
+<link rel="icon" href="{{ root }}assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+<meta name="referrer" content="same-origin">
+<link rel="preload" href="{{ root }}assets/fonts/{% if hi %}baloo-2-devanagari{% else %}baloo-2-latin{% endif %}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/{% if hi %}baloo-2{% else %}anek{% endif %}-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>.art .t{fill:url(#p-t) #fff}.art .g{fill:url(#p-g) #f6a821}.art .r{fill:url(#p-r) #dd4b39}.art .s{fill:url(#p-s) #ee9088}</style>
+{% if page.clinic_schema %}{% include schema-clinic.html %}{% endif %}
+{%- if jekyll.environment == "production" %}
+<script src="{{ root }}assets/analytics.js" defer></script>
+{%- endif %}
+<script src="{{ root }}assets/site.js" defer></script>
+</head>
+<body>
+{% include paint.html %}{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+{%- if page.lang == "hi" -%}
+{%- if include.d.languages != "" %}<p>भाषाएँ: {{ include.d.languages_hi | default: include.d.languages }}</p>{% endif %}{% if include.d.registration != "" %}<p>डेंटल काउंसिल रजिस्ट्रेशन: {{ include.d.registration }}</p>{% endif -%}
+{%- else -%}
+{%- if include.d.languages != "" %}<p>Speaks {{ include.d.languages }}</p>{% endif %}{% if include.d.registration != "" %}<p>Dental council registration: {{ include.d.registration }}</p>{% endif -%}
+{%- endif -%}

@@ -1,0 +1,4 @@
+{%- comment -%} Opening and closing times in minutes after midnight, for the script. {%- endcomment -%}
+{%- assign th = site.data.clinic.hours -%}
+{%- assign tq = th.morning_open | append: "," | append: th.morning_close | append: "," | append: th.evening_open | append: "," | append: th.evening_close | split: "," -%}
+{%- for q in tq -%}{%- assign tw = q | split: ":" -%}{{ tw[0] | times: 60 | plus: tw[1] }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}

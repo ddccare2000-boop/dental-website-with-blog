@@ -1,0 +1,2 @@
+{%- assign h = site.data.clinic.hours -%}
+{%- include time.html t=h.morning_open -%}–{%- include time.html t=h.morning_close %} and {% include time.html t=h.evening_open -%}–{%- include time.html t=h.evening_close -%}

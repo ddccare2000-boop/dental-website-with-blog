@@ -1,0 +1,83 @@
+---
+layout: default
+lang: hi
+clinic_schema: true
+title: होम
+seo_title: बीकानेर में दाँतों के डॉक्टर, ईदगाह बारी के पास
+description: बीकानेर में ईदगाह बारी के पास दाँतों का क्लिनिक। इलाज का ख़र्च पहले से देखें और WhatsApp पर समय बुक करें।
+---
+{%- assign c = site.data.clinic -%}
+{% include home-intro.html %}
+<section class="wrap" aria-labelledby="hi-help">
+<h2 id="hi-help">आपको क्या परेशानी है?</h2>
+<ul class="help-list">
+{%- for h in site.data.help %}
+<li><a href="{{ h.page_hi | default: h.page }}"><span class="niche">{% include art.html name=h.art %}</span><strong>{{ h.name_hi }}</strong><span class="about">{{ h.note_hi }}</span></a></li>
+{%- endfor %}
+</ul>
+</section>
+</div>
+
+<section class="section" aria-labelledby="hi-cost-title">
+<div class="wrap">
+<h2 id="hi-cost-title">इलाज और ख़र्च</h2>
+<p class="lead">{% include visit-cost.html %} हम जाँच करते हैं, सारे तरीक़े समझाते हैं और पहले ख़र्च तय करते हैं।</p>
+{% include treatment-cards.html list="home" %}
+<p class="after-list"><a class="button button-line" href="prices.html">ख़र्च की पूरी सूची देखें</a></p>
+</div>
+</section>
+
+<section class="why" aria-labelledby="hi-why">
+<div class="wrap why-grid">
+<figure><span class="frame"><img src="../assets/img/dr-swati-swami-clinic.webp" alt="डॉ. स्वाति स्वामी इलाज के कमरे में, डेंटल चेयर और लैंप के पास" width="1200" height="900" loading="lazy"></span></figure>
+<div>
+<h2 id="hi-why">यहाँ आने पर क्या मिलेगा</h2>
+<ul class="why-list">
+<li><span class="niche">{% include art.html name="cost" %}</span><div><strong>ख़र्च पहले से पता होता है</strong>इलाज शुरू होने से पहले हम आपसे ख़र्च तय करते हैं।</div></li>
+<li><span class="niche">{% include art.html name="choices" %}</span><div><strong>हम हर तरीक़ा समझाते हैं</strong>सस्ते तरीक़े भी, और यह भी कि रुकने से क्या होगा।</div></li>
+<li><span class="niche">{% include art.html name="sterile" %}</span><div><strong>औज़ारों की सफ़ाई</strong>हर मरीज़ के बाद औज़ार ऑटोक्लेव में जाते हैं।</div></li>
+<li><span class="niche">{% include art.html name="urgent" %}</span><div><strong>इमरजेंसी पहले देखी जाती है</strong>तेज़ दर्द, सूजन या टूटा दाँत हो, तो हमें फ़ोन करें।</div></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap split">
+<div>
+<h2>पहली बार आने पर</h2>
+<ol class="first-visit">
+<li><div><strong>हम सुनते और देखते हैं</strong>अपनी परेशानी बताएँ। हम दाँत और मसूड़े देखते हैं, और ज़रूरत हो, तो डिजिटल एक्स-रे लेते हैं।</div></li>
+<li><div><strong>आपको तरीक़े और ख़र्च बताते हैं</strong>क्या ज़रूरी है, क्या बाद में हो सकता है, और किस तरीक़े में कितना ख़र्च होगा।</div></li>
+<li><div><strong>फ़ैसला आपका होता है</strong>आपके हाँ कहने पर ही इलाज शुरू होता है। दर्द हो, तो <a href="contact.html#urgent">तुरंत मदद के लिए संपर्क करें</a>।</div></li>
+</ol>
+</div>
+<div class="quote">
+<span class="niche">{% include art.html name="post-core" %}</span>
+<h2>एक मरीज़ की राय</h2>
+<blockquote><p>“मेरा आगे का दाँत टूट गया था। डॉक्टर ने पोस्ट और कोर के इलाज से उसे बचा लिया। 6 महीने हो गए हैं, और अब खाने में कोई परेशानी नहीं होती।”</p></blockquote>
+<cite>चेतन सिंह, बीकानेर (अंग्रेज़ी से अनुवाद)</cite>
+<ul class="link-list">
+<li><a href="postcore.html">पोस्ट और कोर क्या है</a></li>
+<li><a href="{% include reviews-link.html %}">Google पर हमारे रिव्यू पढ़ें</a></li>
+<li><a href="scaling.html#results">सफ़ाई से पहले और बाद की तस्वीरें</a></li>
+<li><a href="denture.html#results">नक़ली दाँत से पहले और बाद की तस्वीरें</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section band" id="hi-guides" aria-labelledby="hi-guides-title">
+<div class="wrap">
+<h2 id="hi-guides-title">दर्द या चोट में क्या करें</h2>
+<ul class="guide-cards">
+{%- assign guides = site.pages | where: "layout", "guide" | sort: "order" %}
+{%- for g in guides %}{% if g.lang == "hi" %}
+<li><a href="{{ g.name }}">{% if g.art %}<span class="niche">{% include art.html name=g.art %}</span>{% endif %}<strong>{{ g.title }}</strong><span class="about">{{ g.card }}</span></a></li>
+{%- endif %}{% endfor %}
+</ul>
+<p class="after-list"><a class="button button-line" hreflang="en-IN" href="../blog.html">बाक़ी गाइड अंग्रेज़ी में देखें</a></p>
+</div>
+</section>
+
+{% include booking.html %}

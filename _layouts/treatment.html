@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- assign price = site.data.prices | where: "id", page.price_id | first -%}
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- else -%}{%- assign hi = false -%}{%- endif -%}
+<div class="wrap page-head has-art">
+<div class="niche">{% include art.html name=page.price_id %}</div>
+<p class="crumb"><a href="treatments.html">{% if hi %}सभी इलाज{% else %}All treatments{% endif %}</a></p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.summary }}</p>
+{% if hi %}{% capture ask %}नमस्ते, मुझे इसके बारे में पूछना है: {{ price.name_hi }}{% endcapture %}
+{% include actions.html text=ask label="WhatsApp पर पूछें" %}
+{%- else %}{% capture ask %}Hello, I would like to ask about: {{ price.name }}.{% endcapture %}
+{% include actions.html text=ask label="Ask on WhatsApp" %}
+{%- endif %}
+</div>
+<section class="band" aria-labelledby="cost-title">
+<div class="wrap cost">
+<h2 id="cost-title">{% if hi %}ख़र्च कितना है{% else %}What it costs{% endif %}</h2>
+<div class="price-grid">
+{%- if price.uses -%}
+{%- for id in price.uses %}{% assign e = site.data.prices | where: "id", id | first %}
+{% if id == "implants" %}
+<div class="price-table"><table><caption>{% if hi %}{{ e.name_hi }}{% else %}{{ e.name }}{% endif %}</caption><thead class="visually-hidden"><tr><th scope="col">{% if hi %}इलाज{% else %}Item{% endif %}</th><th scope="col">{% if hi %}ख़र्च{% else %}Price{% endif %}</th></tr></thead><tbody><tr><th scope="row"><a href="{{ e.page }}">{% if hi %}इम्प्लांट के अलग-अलग ख़र्च देखें{% else %}See implant cost breakdown{% endif %}</a></th><td>{% if hi %}{% include price-hi.html h=e.headline %}{% else %}{{ e.headline }}{% endif %}</td></tr></tbody></table></div>
+{% else %}{% include price-groups.html entry=e %}{% endif %}
+{%- endfor -%}
+{%- else -%}
+{% include price-groups.html entry=price %}
+{%- for id in page.also_prices %}{% assign e = site.data.prices | where: "id", id | first %}{% include price-groups.html entry=e %}{% endfor -%}
+{%- endif -%}
+</div>
+<p class="price-foot">{% if hi %}ये अनुमानित दरें हैं। जाँच के बाद हम आपसे पक्का ख़र्च तय करते हैं, उसके बाद ही इलाज शुरू होता है।{% else %}These are guide prices. We examine you first and agree the final cost with you before any treatment starts.{% endif %} {% include visit-cost.html xray=true %}</p>
+</div>
+</section>
+<div class="wrap with-side">
+{% include on-this-page.html body=content price=price %}
+<div class="prose">
+{% include with-ids.html body=content %}
+{% include faqs.html %}
+</div>
+</div>
+{% include booking.html %}
+{% if hi %}{% include schema-crumbs.html name="इलाज" page="treatments.html" %}{% else %}{% include schema-crumbs.html name="Treatments" page="treatments.html" %}{% endif %}

@@ -1,0 +1,2 @@
+{%- assign h = site.data.clinic.hours -%}
+{%- include range-hi.html from=h.morning_open to=h.morning_close %} और {% include range-hi.html from=h.evening_open to=h.evening_close -%}

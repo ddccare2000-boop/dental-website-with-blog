@@ -1,0 +1,38 @@
+{%- assign c = site.data.clinic -%}
+{%- assign hi = false -%}{% if page.lang == "hi" %}{% assign hi = true %}{% endif %}
+<div class="hero">
+<div class="wrap hero-grid">
+<div class="hero-text">
+<a class="hero-location" href="{% include directions.html %}">
+{% include icon.html name="pin" %}<span>{% if hi %}{{ c.address_hi | split: "," | first }}{% else %}{{ c.address | split: "," | first }}{% endif %}</span>
+<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg>
+</a>
+<h1>{% if hi %}बीकानेर में आपके दाँतों के डॉक्टर{% else %}Your dentists in Bikaner{% endif %}</h1>
+<p class="lead">{% if hi %}दाँत में दर्द हो या ब्रेसेस लगवाने हों, इलाज से पहले हम आपको सारे तरीक़े और उनका ख़र्च समझाएँगे।{% else %}From toothache to braces, we’ll explain your options and the cost before we start.{% endif %}</p>
+<div class="actions">
+{%- capture hello -%}{% if hi %}नमस्ते, मुझे दाँत दिखाने हैं। कृपया समय बताएँ।{% else %}Hello, I would like to book an appointment.{% endif %}{%- endcapture -%}
+<a class="button button-wa" href="https://wa.me/{{ c.whatsapp }}?text={{ hello | url_encode | replace: "+", "%20" }}">{% include icon.html name="whatsapp" %}{% if hi %}WhatsApp पर पूछें{% else %}Chat on WhatsApp{% endif %}</a>
+<a class="button button-line hero-price" href="prices.html">{% if hi %}ख़र्च देखें{% else %}View prices{% endif %}{% include icon.html name="arrow" %}</a>
+</div>
+{% include rating.html hindi=hi %}
+</div>
+{% include doctors.html %}
+</div>
+</div>
+<div class="start">
+<div class="wrap">
+<div class="visit-card">
+<div class="visit-hours">
+{% include hours-today.html %}
+<a class="visit-route" href="{% include directions.html %}">{% include icon.html name="pin" %}{% if hi %}रास्ता देखें{% else %}Get directions{% endif %}</a>
+<span class="parking">{% if hi %}पास में पार्किंग है।{% else %}Parking nearby{% endif %}</span>
+</div>
+<div class="visit-plan">
+<h2>{% include icon.html name="calendar" %}{% if hi %}किस दिन आना चाहेंगे?{% else %}When would you like to visit?{% endif %}</h2>
+<div class="visit-options" data-visit-options>
+<a href="#book" class="more-days">{% if hi %}समय पूछें{% else %}Request a visit{% endif %}{% include icon.html name="arrow" %}</a>
+</div>
+<p>{% if hi %}अपनी पसंद का दिन भेजें। हम WhatsApp पर समय पक्का करेंगे।{% else %}Request a day on WhatsApp. We’ll reply to confirm the time.{% endif %}</p>
+</div>
+</div>
+</div>

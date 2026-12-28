@@ -1,0 +1,2 @@
+{%- comment -%} Short form of a Hindi time range for the booking buttons: "सुबह 10 से 2 बजे" {%- endcomment -%}
+{%- assign cw = include.range | strip | split: " " -%}{%- assign cn = cw.size | minus: 2 -%}<b>{{ cw[0] }}</b> {{ cw[1] }} से {{ cw[cn] }} बजे

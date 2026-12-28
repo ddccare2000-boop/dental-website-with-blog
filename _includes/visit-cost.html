@@ -1,0 +1,8 @@
+{%- comment -%} What a visit costs, from the Consultation entry in _data/prices.yml, in the language of the page. Options: show=fee or show=xray for the price alone, xray=true to add the X-ray to the sentence. {%- endcomment -%}
+{%- assign visit = site.data.prices | where: "id", "consultation" | first -%}
+{%- assign xray = visit.groups[0].rows | where: "id", "xray" | first -%}
+{%- if include.show == "fee" -%}{{ visit.headline }}
+{%- elsif include.show == "xray" -%}{{ xray.price }}
+{%- elsif page.lang == "hi" -%}परामर्श की फ़ीस {{ visit.headline }} है{% if include.xray %}, और ज़रूरत हो, तो एक्स-रे {{ xray.price }} का है{% endif %}।
+{%- else -%}The consultation is {{ visit.headline }}{% if include.xray %}, and an X-ray is {{ xray.price }} if you need one{% endif %}.
+{%- endif -%}

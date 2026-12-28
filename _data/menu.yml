@@ -1,0 +1,18 @@
+# TOP MENU
+# "name_hi" is the Hindi name. The Hindi link goes to the page of the same name in the hi folder, unless "page_hi" says otherwise.
+- name: Treatments
+  name_hi: इलाज
+  page: treatments.html
+- name: Prices
+  name_hi: ख़र्च
+  page: prices.html
+- name: Doctors
+  name_hi: डॉक्टर
+  page: about.html
+- name: Guides
+  name_hi: दाँत में दर्द
+  page: blog.html
+  page_hi: post-dant-dard.html
+- name: Contact
+  name_hi: पता और समय
+  page: contact.html

@@ -1,0 +1,1 @@
+{%- assign tp = include.t | split: ":" -%}{%- assign th = tp[0] | plus: 0 -%}{%- assign ts = "AM" -%}{%- if th >= 12 -%}{%- assign ts = "PM" -%}{%- endif -%}{%- if th > 12 -%}{%- assign th = th | minus: 12 -%}{%- endif -%}{{ th }}{%- unless tp[1] == "00" -%}:{{ tp[1] }}{%- endunless %} {{ ts -}}

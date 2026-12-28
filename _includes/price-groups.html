@@ -1,0 +1,17 @@
+{%- comment -%} Shows the full price tables for one treatment, in the language of the page. Use: include price-groups.html entry=... (hide_single=true hides the table heading when there is only one table) {%- endcomment -%}
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- else -%}{%- assign hi = false -%}{%- endif -%}
+{%- for group in include.entry.groups %}
+<div class="price-table">
+<table>
+<caption{% if include.hide_single and include.entry.groups.size == 1 %} class="visually-hidden"{% endif %}>{% if hi %}{{ group.title_hi | default: group.title }}{% else %}{{ group.title }}{% endif %}</caption>
+<thead class="visually-hidden"><tr><th scope="col">{% if hi %}इलाज{% else %}Item{% endif %}</th><th scope="col">{% if hi %}ख़र्च{% else %}Price{% endif %}</th></tr></thead>
+<tbody>
+{%- for row in group.rows %}
+{%- assign item = row.item %}{% assign note = row.note %}
+{%- if hi %}{% assign item = row.item_hi | default: row.item %}{% assign note = row.note_hi | default: row.note %}{% endif %}
+<tr{% if row.total %} class="total"{% endif %}><th scope="row">{{ item }}{% if note %}<span class="row-note">{{ note }}{% if row.note_price %} {{ row.note_price }}{% endif %}</span>{% endif %}</th><td>{% if hi %}{% include price-hi.html h=row.price %}{% else %}{{ row.price }}{% endif %}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+{%- endfor %}

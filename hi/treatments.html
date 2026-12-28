@@ -1,0 +1,50 @@
+---
+layout: default
+lang: hi
+title: इलाज
+seo_title: बीकानेर में दाँतों का इलाज
+description: रूट कैनाल, इम्प्लांट, ब्रेसेस, नक़ली दाँत, फ़िलिंग, सफ़ाई और दाँत निकालना, सब एक ही क्लिनिक में, ईदगाह बारी के पास, बीकानेर।
+---
+{%- assign bridge = site.data.prices | where: "id", "bridge" | first -%}
+<div class="wrap page-head">
+<h1>इलाज</h1>
+<p class="lead">पता नहीं कि किस इलाज की ज़रूरत है? परामर्श के लिए आएँ, हम देखकर बताएँगे। {% include visit-cost.html %}</p>
+</div>
+<div class="wrap page-body">
+{% include treatment-cards.html list="all" blurbs=true heading="h2" %}
+</div>
+<section class="section band" aria-labelledby="hi-short-title">
+<div class="wrap">
+<h2 id="hi-short-title">ब्रिज और बच्चों के दाँत</h2>
+<p class="lead">इन दोनों की मुख्य बातें यहाँ पढ़ें। पूरी गाइड अभी अंग्रेज़ी में है।</p>
+<div class="treat-list">
+<details id="hi-bridge">
+<summary><span class="niche">{% include art.html name="bridge" %}</span><span class="treat-name">{{ bridge.name_hi }}</span><span class="treat-price">{% include price-hi.html h=bridge.headline %}</span></summary>
+<div class="treat-body">
+<p>ख़ाली जगह के दोनों तरफ़ के दाँतों के सहारे नक़ली दाँत पक्का लगाया जाता है। इसमें ऑपरेशन नहीं होता।</p>
+<ul>
+<li>आम तौर पर एक से दो हफ़्ते में तैयार हो जाता है, और 5 से 15 साल चलता है।</li>
+<li>दोनों तरफ़ के दाँत घिसने पड़ते हैं, और वे फिर पहले जैसे नहीं हो सकते।</li>
+<li><a href="implant.html">इम्प्लांट</a> में ऑपरेशन और कई महीने लगते हैं, पर पास के दाँत नहीं घिसते और वह आम तौर पर ज़्यादा चलता है।</li>
+</ul>
+<p><a href="prices.html#bridge">ब्रिज का पूरा ख़र्च देखें</a></p>
+<p><a hreflang="en-IN" href="../implant-vs-bridge.html">इम्प्लांट और ब्रिज की पूरी तुलना (अंग्रेज़ी में)</a></p>
+</div>
+</details>
+<details id="hi-child">
+<summary><span class="niche">{% include art.html name="child" %}</span><span class="treat-name">बच्चों के दाँत</span><span class="treat-price">परामर्श {% include visit-cost.html show="fee" %}</span></summary>
+<div class="treat-body">
+<p>दूध के दाँत भी ज़रूरी हैं। इनसे बच्चा ठीक से खाता और बोलता है, और ये पक्के दाँतों की जगह बचाकर रखते हैं।</p>
+<ul>
+<li>पहला दाँत आने पर, या पहले जन्मदिन तक, बच्चे को ज़रूर दिखाएँ।</li>
+<li>दिन में दो बार फ़्लोराइड वाले टूथपेस्ट से ब्रश कराएँ। 3 साल तक चावल के दाने जितना, और 3 से 6 साल तक मटर के दाने जितना टूथपेस्ट लें।</li>
+<li>बच्चे को दूध की बोतल के साथ न सुलाएँ। दाँतों पर लगा दूध उन्हें ख़राब करता है।</li>
+<li>दाँत टूट जाए, मसूड़े के पास सूजन या मवाद हो, या दर्द न जाए, तो उसी दिन दिखाएँ।</li>
+</ul>
+<p><a hreflang="en-IN" href="../kids-dental.html">बच्चों के दाँतों की पूरी गाइड (अंग्रेज़ी में)</a></p>
+</div>
+</details>
+</div>
+</div>
+</section>
+{% include booking.html %}

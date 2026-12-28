@@ -1,0 +1,52 @@
+# CLINIC DETAILS
+# Change something here and every page of the website updates.
+# Keep the quote marks. Times use the 24-hour clock: 4 PM is "16:00".
+
+name: Deeksha Dental Care
+name_hi: दीक्षा डेंटल केयर
+phone: "93765 85486"
+phone_link: "+919376585486"
+whatsapp: "919376585486"
+email: ddccare2000@gmail.com
+
+address: Near Eid Gah Bari, Bikaner
+address_hi: ईदगाह बारी के पास, बीकानेर
+state: Rajasthan
+state_hi: राजस्थान
+# From the clinic's Google listing, checked 28 December 2026.
+pin: "334004"
+# A name search avoids routing to an unverified coordinate.
+maps_query: "Deeksha Dental Care Bikaner"
+
+# Copy these from the clinic's Google listing whenever they change. Checked 28 December 2026.
+google_rating: "5.0"
+google_reviews: "10"
+
+hours:
+  open_days: Monday to Saturday
+  open_days_hi: सोमवार से शनिवार
+  open_days_short: Mon–Sat
+  closed_day: Sunday
+  morning_open: "10:00"
+  morning_close: "14:00"
+  evening_open: "16:00"
+  evening_close: "19:00"
+
+doctors:
+  # Fill in "languages" and "registration" between the quote marks and they appear on the Doctors page.
+  - name: Dr. Rohit Swami
+    name_hi: डॉ. रोहित स्वामी
+    languages: ""
+    registration: ""
+    title: Dental Surgeon (BDS)
+    title_hi: डेंटल सर्जन (BDS)
+    photo: dr-rohit-swami
+    focus: Root canals, implants, extractions and complex restorations
+  - name: Dr. Swati Swami
+    name_hi: डॉ. स्वाति स्वामी
+    languages: ""
+    registration: ""
+    title: Dental Surgeon (BDS)
+    title_hi: डेंटल सर्जन (BDS)
+    photo: dr-swati-swami
+    focus: Crowns, bridges, dentures, braces and aligners
