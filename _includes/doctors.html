@@ -1,0 +1,7 @@
+{%- comment -%} The home page picture: each doctor standing out of a circle. The names and photos come from _data/clinic.yml. {%- endcomment -%}
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- assign up = "../" -%}{%- else -%}{%- assign hi = false -%}{%- assign up = "" -%}{%- endif -%}
+<div class="docs">
+{%- for d in site.data.clinic.doctors %}
+<figure><a href="about.html" aria-label="{% if hi %}{{ d.name_hi }} के बारे में{% else %}About {{ d.name }}{% endif %}"><span class="cut"><img src="{{ up }}assets/img/{{ d.photo }}-cut.webp" srcset="{{ up }}assets/img/{{ d.photo }}-cut-small.webp 320w, {{ up }}assets/img/{{ d.photo }}-cut.webp 560w" sizes="(min-width:56rem) 16rem, (min-width:36rem) 15rem, 43vw" alt="{% if hi %}{{ d.name_hi }}{% else %}{{ d.name }}{% endif %}" width="560" height="700" fetchpriority="high"></span></a><figcaption><strong>{% if hi %}{{ d.name_hi }}{% else %}{{ d.name }}{% endif %}</strong>{% if hi %}{{ d.title_hi }}{% else %}{{ d.title }}{% endif %}</figcaption></figure>
+{%- endfor %}
+</div>

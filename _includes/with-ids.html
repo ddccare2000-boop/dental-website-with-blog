@@ -1,0 +1,7 @@
+{%- comment -%} The page text, with an address on every heading so the "On this page" links work. Use: include with-ids.html body=content {%- endcomment -%}
+{%- assign parts = include.body | split: "<h2" -%}
+{{ parts[0] }}
+{%- for part in parts offset:1 -%}
+{%- assign attrs = part | split: ">" | first -%}
+<h2{% unless attrs contains 'id="' %} id="{% include heading-id.html part=part n=forloop.index %}"{% endunless %}{{ part }}
+{%- endfor -%}

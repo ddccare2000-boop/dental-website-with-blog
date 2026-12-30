@@ -1,0 +1,26 @@
+# Site settings. Hours, phone, prices and the menu are in the _data folder.
+url: https://www.deekshadental.com
+title: Deeksha Dental Care
+exclude:
+  - README.md
+  - _checks
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  # Superseded root files from the previous public repository.
+  - ads.txt
+  - after_scaling.jpeg
+  - chatbot.js
+  - complete_denture.jpeg
+  - dr_rohit_swami.jpeg
+  - dr_swati_sad.jpeg
+  - extraction.jpeg
+  - lingual_side.jpeg
+  - rct.mp4
+  - scaling.mp4
+  - scaling.png
+  - scaling_and_splinting.jpg
+  - scaling_of_severe_stains.jpeg
+  - stains_2.jpeg
+  - style.css

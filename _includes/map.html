@@ -1,0 +1,7 @@
+{%- assign c = site.data.clinic -%}
+<div class="map" data-map="https://www.google.com/maps?q={{ c.maps_query | url_encode }}&amp;output=embed" data-map-title="{% if page.lang == "hi" %}नक़्शा: दीक्षा डेंटल केयर, ईदगाह बारी के पास, बीकानेर{% else %}Map showing Deeksha Dental Care near Eid Gah Bari, Bikaner{% endif %}">
+<span class="niche">{% include art.html name="place" %}</span>
+<p class="today-status">{% if page.lang == "hi" %}{{ c.address_hi }}{% else %}{{ c.address }}{% endif %}</p>
+<button class="button button-line" type="button" hidden>{% if page.lang == "hi" %}नक़्शा यहीं दिखाएँ{% else %}Show the map here{% endif %}</button>
+<p class="map-note">{% if page.lang == "hi" %}नक़्शा Google से आता है, जो आपके ब्राउज़र में कुकी रख सकता है।{% else %}The map comes from Google, which may set cookies.{% endif %}</p>
+</div>

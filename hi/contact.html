@@ -1,0 +1,40 @@
+---
+layout: default
+lang: hi
+title: पता, समय और बुकिंग
+seo_title: पता और खुलने का समय, बीकानेर में दाँतों का क्लिनिक
+description: दीक्षा डेंटल केयर, ईदगाह बारी के पास, बीकानेर। खुलने का समय, फ़ोन, WhatsApp पर बुकिंग और रास्ता।
+clinic_schema: true
+---
+{%- assign c = site.data.clinic -%}
+<div class="wrap page-head">
+<h1>पता, समय और बुकिंग</h1>
+<p class="lead">WhatsApp पर मैसेज करें या <a href="#book">अपना पसंदीदा दिन और समय बताएँ</a>। दर्द हो रहा हो, तो फ़ोन करें।</p>
+{% include actions.html text="नमस्ते, मुझे दाँत दिखाने हैं। कृपया समय बताएँ।" label="WhatsApp पर समय लें" %}
+</div>
+<div class="wrap page-body-top">
+<div class="urgent" id="urgent">
+<h2>दाँत की इमरजेंसी है?</h2>
+<p>तेज़ दर्द, सूजन या टूटा दाँत हो, तो <a href="tel:{{ c.phone_link }}">{{ c.phone }}</a> पर फ़ोन करें। <a href="knocked-out-tooth.html">दाँत निकल गया है? पहले यह करें।</a></p>
+<p>साँस लेने या निगलने में दिक़्क़त हो, या आँख के पास या गर्दन में सूजन हो, तो तुरंत अस्पताल जाएँ। एम्बुलेंस के लिए <a href="tel:108">108</a> पर फ़ोन करें।</p>
+</div>
+</div>
+<div class="wrap split" style="padding-bottom:clamp(2.5rem,6vw,4.5rem)">
+<div class="stack">
+<h2>खुलने का समय</h2>
+{% include hours-today.html %}
+<h2 style="margin-block:2.25rem .75rem">संपर्क</h2>
+<dl class="contact-lines">
+<div><dt>फ़ोन और WhatsApp</dt><dd><a href="tel:{{ c.phone_link }}">{{ c.phone }}</a></dd></div>
+<div><dt>ईमेल</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd></div>
+<div><dt>पता</dt><dd>{{ c.address_hi }}, {{ c.state_hi }} {{ c.pin }}</dd></div>
+</dl>
+</div>
+<div class="stack">
+<h2>यहाँ पहुँचें</h2>
+{% include map.html %}
+<p>ऑटो, बस या अपनी गाड़ी से आ सकते हैं, पास में पार्किंग है।</p>
+<p><a class="button button-line" href="{% include directions.html %}">{% include icon.html name="pin" %}रास्ता देखें</a></p>
+</div>
+</div>
+{% include booking.html %}

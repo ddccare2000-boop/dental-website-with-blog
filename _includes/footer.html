@@ -1,0 +1,74 @@
+{%- assign c = site.data.clinic -%}
+{%- if hi %}
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<p class="footer-name">{{ c.name_hi }}</p>
+<address>{{ c.address_hi }}<br>{{ c.state_hi }} {{ c.pin }}</address>
+<p><a href="tel:{{ c.phone_link }}">{{ c.phone }}</a><br><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+</div>
+<div>
+<h2>खुलने का समय</h2>
+<p>{{ c.hours.open_days_hi }}<br>{% include hours-hi.html %}</p>
+<p>{% include day-hi.html %} को बंद। इमरजेंसी में फ़ोन करें।</p>
+</div>
+<nav aria-label="इलाज">
+<h2>इलाज</h2>
+<ul>{% for p in site.data.prices %}{% if p.blurb %}<li><a href="{{ p.page }}">{{ p.name_hi }}</a></li>{% endif %}{% endfor %}</ul>
+</nav>
+<nav aria-label="वेबसाइट">
+<h2>वेबसाइट</h2>
+<ul>
+{%- for m in site.data.menu %}<li><a href="{{ m.page_hi | default: m.page }}">{{ m.name_hi }}</a></li>{% endfor %}
+<li><a lang="en-IN" hreflang="en-IN" href="../disclaimer.html">Medical disclaimer</a></li>
+<li><a lang="en-IN" hreflang="en-IN" href="../privacy-policy.html">Privacy</a></li>
+<li><a lang="en-IN" hreflang="en-IN" href="../terms.html">Terms of use</a></li>
+</ul>
+</nav>
+</div>
+<p class="wrap footer-note">इस वेबसाइट पर सामान्य जानकारी है। यह डॉक्टर की जाँच की जगह नहीं ले सकती।</p>
+{% include analytics-choice.html %}
+</footer>
+<nav class="action-bar" aria-label="क्लिनिक से संपर्क">
+<a href="tel:{{ c.phone_link }}">{% include icon.html name="phone" %}फ़ोन</a>
+<a class="is-wa" href="https://wa.me/{{ c.whatsapp }}?text={{ 'नमस्ते, मुझे दाँत दिखाने हैं। कृपया समय बताएँ।' | url_encode | replace: "+", "%20" }}">{% include icon.html name="whatsapp" %}WhatsApp</a>
+<a href="{% include directions.html %}">{% include icon.html name="pin" %}रास्ता</a>
+</nav>
+{%- else %}
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<p class="footer-name">{{ c.name }}</p>
+<address>{{ c.address }}<br>{{ c.state }} {{ c.pin }}</address>
+<p><a href="tel:{{ c.phone_link }}">{{ c.phone }}</a><br><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+</div>
+<div>
+<h2>Opening hours</h2>
+<p>{{ c.hours.open_days }}<br>{% include hours.html %}</p>
+<p>Closed on {{ c.hours.closed_day }}; call for emergencies.</p>
+</div>
+<nav aria-label="Treatments">
+<h2>Treatments</h2>
+<ul>{% for p in site.data.prices %}{% if p.blurb %}<li><a href="{{ nav_root }}{{ p.page }}">{{ p.name }}</a></li>{% endif %}{% endfor %}</ul>
+</nav>
+<nav aria-label="About this website">
+<h2>About</h2>
+<ul>
+{%- for m in site.data.menu %}<li><a href="{{ nav_root }}{{ m.page }}">{{ m.name }}</a></li>{% endfor %}
+<li><a lang="hi" hreflang="hi" href="{{ nav_root }}hi/">हिन्दी में जानकारी</a></li>
+<li><a href="{{ nav_root }}disclaimer.html">Medical disclaimer</a></li>
+<li><a href="{{ nav_root }}privacy-policy.html">Privacy</a></li>
+<li><a href="{{ nav_root }}terms.html">Terms of use</a></li>
+<li><a href="{{ nav_root }}sitemap.html">All pages</a></li>
+</ul>
+</nav>
+</div>
+<p class="wrap footer-note">This website gives general information. It doesn't replace an examination by a dentist.</p>
+{% include analytics-choice.html %}
+</footer>
+<nav class="action-bar" aria-label="Contact the clinic">
+<a href="tel:{{ c.phone_link }}">{% include icon.html name="phone" %}Call</a>
+<a class="is-wa" href="https://wa.me/{{ c.whatsapp }}?text={{ 'Hello, I would like to book an appointment.' | url_encode | replace: "+", "%20" }}">{% include icon.html name="whatsapp" %}WhatsApp</a>
+<a href="{% include directions.html %}">{% include icon.html name="pin" %}Directions</a>
+</nav>
+{%- endif %}

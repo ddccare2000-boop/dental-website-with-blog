@@ -1,0 +1,5 @@
+{%- assign c = site.data.clinic -%}
+<div class="actions">
+<a class="button button-wa" href="https://wa.me/{{ c.whatsapp }}?text={{ include.text | default: 'Hello, I would like to book an appointment.' | url_encode | replace: "+", "%20" }}">{% include icon.html name="whatsapp" %}{{ include.label | default: "Book on WhatsApp" }}</a>
+<a class="button button-line" href="tel:{{ c.phone_link }}">{% include icon.html name="phone" %}<span>{% if page.lang == "hi" %}फ़ोन<span class="call-more"> करें: {{ c.phone }}</span>{% else %}Call<span class="call-more"> {{ c.phone }}</span>{% endif %}</span></a>
+</div>

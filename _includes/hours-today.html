@@ -1,0 +1,12 @@
+{%- assign h = site.data.clinic.hours -%}
+{%- capture times -%}{%- include times.html -%}{%- endcapture -%}{%- assign m = times | split: "," -%}
+<div class="today" data-times="{{ times }}" data-closed="{{ h.closed_day }}">
+<p class="today-status" data-status>{% if page.lang == "hi" %}{{ h.open_days_hi }}, {% include hours-hi.html %}{% else %}Open {{ h.open_days }}, {% include hours.html %}{% endif %}</p>
+<div class="day-bar" aria-hidden="true">
+<span class="seg open" style="flex-grow:{{ m[1] | minus: m[0] }}">{% if page.lang == "hi" %}{% include range-hi.html from=h.morning_open to=h.morning_close short="yes" %}{% else %}{% include time.html t=h.morning_open %}–{% include time.html t=h.morning_close %}{% endif %}</span>
+<span class="seg shut" style="flex-grow:{{ m[2] | minus: m[1] }}">{% if page.lang == "hi" %}बंद{% else %}Closed{% endif %}</span>
+<span class="seg open" style="flex-grow:{{ m[3] | minus: m[2] }}">{% if page.lang == "hi" %}{% include range-hi.html from=h.evening_open to=h.evening_close short="yes" %}{% else %}{% include time.html t=h.evening_open %}–{% include time.html t=h.evening_close %}{% endif %}</span>
+<span class="now" data-now hidden></span>
+</div>
+<p class="today-days">{% if page.lang == "hi" %}{{ h.open_days_hi }}, {% include hours-hi.html %}। {% include day-hi.html %} को बंद; इमरजेंसी में फ़ोन करें।{% else %}{{ h.open_days }}<span class="visually-hidden">, {% include hours.html %}</span>. Closed on {{ h.closed_day }}; call for emergencies.{% endif %}</p>
+</div>

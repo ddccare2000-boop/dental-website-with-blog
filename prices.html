@@ -1,0 +1,32 @@
+---
+layout: default
+title: Prices
+seo_title: Dental treatment prices in Bikaner
+description: The full price list at Deeksha Dental Care, Bikaner, for root canals, crowns, fillings, dentures, implants and braces.
+---
+<div class="wrap page-head under-card">
+<h1>Prices</h1>
+<p class="lead">These are guide prices. We examine you first and agree the final cost with you before any treatment starts.</p>
+{% include actions.html text="Hello, I would like to ask about the cost of treatment." label="Ask about a price" %}
+</div>
+<div class="wrap">
+{% include price-board.html %}
+</div>
+<div class="price-list">
+<div class="wrap">
+{%- for p in site.data.prices %}{% if p.groups %}
+<section class="price-section" id="{{ p.id }}">
+<div class="price-head">
+<span class="niche">{% include art.html name=p.id %}</span>
+<h2>{{ p.name }}</h2>
+{%- if p.page %}
+<p class="price-foot"><a href="{{ p.page }}">{% if p.id == "crowns" %}Why you need a crown after a root canal{% elsif p.id == "bridge" %}Implant or bridge: how to choose{% else %}About this treatment{% endif %}<span class="visually-hidden">: {{ p.name }}</span></a></p>
+{%- endif %}
+<a class="book-price" data-book-treatment="{{ p.id }}" href="#book">Request a visit<span class="visually-hidden"> · {{ p.name }}</span>{% include icon.html name="arrow" %}</a>
+</div>
+<div class="price-grid">{% include price-groups.html entry=p hide_single=true %}</div>
+</section>
+{%- endif %}{% endfor %}
+</div>
+</div>
+{% include booking.html %}

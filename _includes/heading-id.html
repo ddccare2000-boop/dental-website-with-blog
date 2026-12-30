@@ -1,0 +1,3 @@
+{%- comment -%} The address of one heading: its own id, or its place on the page. Use: include heading-id.html part=... n=... {%- endcomment -%}
+{%- assign ha = include.part | split: ">" | first -%}
+{%- if ha contains 'id="' -%}{%- assign hb = ha | split: 'id="' -%}{%- assign hb = hb[1] | split: '"' -%}{{ hb[0] }}{%- else -%}part-{{ include.n }}{%- endif -%}

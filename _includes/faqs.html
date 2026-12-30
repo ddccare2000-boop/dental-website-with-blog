@@ -1,0 +1,8 @@
+{%- if page.faqs %}
+<section class="faqs" aria-labelledby="faqs-title">
+<h2 id="faqs-title">{% if page.lang == "hi" %}मरीज़ों के सवाल{% else %}Questions patients ask{% endif %}</h2>
+{%- for f in page.faqs %}
+<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+{%- endfor %}
+</section>
+{%- endif %}

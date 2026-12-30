@@ -1,0 +1,240 @@
+# PRICE LIST
+# Change a price here and it updates on every page that shows it.
+# "headline" is the short price on the home page. "groups" is the full table.
+# If you change a price in a table, check that the headline still matches.
+# Prices are typed once and appear on the English and Hindi pages.
+# Names ending in "_hi" are the Hindi words. If you add a row, add its item_hi too.
+
+- id: consultation
+  name: Consultation
+  name_hi: "परामर्श (कंसल्टेशन)"
+  per_hi: ""
+  headline: "₹100"
+  per: ""
+  board: true
+  groups:
+    - title: Check-up and scans
+      title_hi: "जाँच और स्कैन"
+      rows:
+        - { item: Consultation, item_hi: "परामर्श", price: "₹100" }
+        - { id: xray, item: "X-ray, if you need one", item_hi: "एक्स-रे, अगर ज़रूरत हो", price: "₹150" }
+        - { item: "3D scan (CBCT), if you need one", item_hi: "3D स्कैन (CBCT), अगर ज़रूरत हो", price: "₹1,000 – ₹2,500" }
+
+- id: root-canal
+  name: Root canal
+  name_hi: "रूट कैनाल (RCT)"
+  per_hi: "प्रति दाँत"
+  page: rct.html
+  headline: "₹5,000"
+  per: per tooth
+  board: true
+  blurb: Saves an infected or badly decayed tooth so it doesn't have to come out.
+  blurb_hi: "इन्फ़ेक्शन वाले या बहुत सड़े हुए दाँत को बचाता है, ताकि उसे निकालना न पड़े।"
+  groups:
+    - title: Root canal treatment
+      title_hi: "रूट कैनाल"
+      rows:
+        - { item: "Front tooth, premolar or molar", item_hi: "आगे का दाँत, छोटी दाढ़ या बड़ी दाढ़", price: "₹5,000" }
+
+- id: crowns
+  name: Crown
+  name_hi: "क्राउन (कैप)"
+  per_hi: "प्रति दाँत"
+  page: rct.html
+  headline: "from ₹2,000"
+  per: per tooth
+  board: true
+  groups:
+    - title: Crown on a natural tooth
+      title_hi: "अपने दाँत पर कैप"
+      rows:
+        - { item: Metal-ceramic (PFM), item_hi: "मेटल-सिरेमिक (PFM)", price: "₹2,000" }
+        - { item: Zirconia, item_hi: "ज़िरकोनिया", price: "₹6,000" }
+
+- id: post-core
+  name: Post and core
+  name_hi: "पोस्ट और कोर"
+  per_hi: "प्रति दाँत"
+  page: postcore.html
+  headline: "₹3,000"
+  per: per tooth
+  board: true
+  blurb: Rebuilds a broken tooth from the inside so it can hold a crown.
+  blurb_hi: "टूटे दाँत को अंदर से दोबारा बनाता है, ताकि उस पर कैप टिक सके।"
+  groups:
+    - title: Post and core
+      title_hi: "पोस्ट और कोर"
+      rows:
+        - { item: Post and core, item_hi: "पोस्ट और कोर", price: "₹3,000", note: "Per tooth, before the crown", note_hi: "प्रति दाँत, कैप का ख़र्च अलग" }
+
+- id: filling
+  name: Tooth-coloured filling
+  name_hi: "दाँत के रंग की फ़िलिंग"
+  per_hi: "प्रति दाँत"
+  page: composite.html
+  headline: "₹2,000"
+  per: per tooth
+  board: true
+  blurb: Repairs cavities, chips and cracks in one visit, matched to your tooth colour.
+  blurb_hi: "कीड़ा लगे, टूटे या चटके दाँत को एक ही बार में ठीक करती है, आपके दाँत के रंग में।"
+  groups:
+    - title: Composite filling
+      title_hi: "कंपोज़िट फ़िलिंग"
+      rows:
+        - { item: Tooth-coloured filling, item_hi: "दाँत के रंग की फ़िलिंग", price: "₹2,000", note: Per tooth, note_hi: "प्रति दाँत" }
+
+- id: scaling
+  name: Scaling and cleaning
+  name_hi: "स्केलिंग और सफ़ाई"
+  per_hi: "पूरा मुँह"
+  page: scaling.html
+  headline: "from ₹1,500"
+  per: full mouth
+  board: true
+  blurb: Removes the hard deposits and stains that brushing can't.
+  blurb_hi: "दाँतों पर जमी वह सख़्त परत और दाग़ हटाती है, जो ब्रश से नहीं निकलते।"
+  groups:
+    - title: Scaling and cleaning
+      title_hi: "स्केलिंग और सफ़ाई"
+      rows:
+        - { item: Full-mouth scaling and polish, item_hi: "पूरे मुँह की स्केलिंग और पॉलिश", price: "₹1,500 – ₹2,500" }
+        - { item: Extra polish with fluoride, item_hi: "फ़्लोराइड के साथ अलग से पॉलिश", price: "₹500 – ₹1,000", note: Optional add-on, note_hi: "आप चाहें तो" }
+
+- id: extraction
+  name: Tooth removal
+  name_hi: "दाँत निकालना"
+  per_hi: "प्रति दाँत"
+  page: extraction.html
+  headline: "from ₹500"
+  per: per tooth
+  board: true
+  blurb: Simple, surgical and wisdom tooth removal under local anaesthetic.
+  blurb_hi: "साधारण, ऑपरेशन वाले और अक़्ल दाढ़ के दाँत, जगह सुन्न करके निकाले जाते हैं।"
+  groups:
+    - title: Tooth removal
+      title_hi: "दाँत निकालना"
+      rows:
+        - { item: Simple removal, item_hi: "साधारण तरीक़े से निकालना", price: "₹500", note: Loose teeth and milk teeth, note_hi: "हिलते दाँत और दूध के दाँत" }
+        - { item: Surgical removal, item_hi: "ऑपरेशन से निकालना", price: "₹1,500 – ₹3,000", note: Broken or impacted teeth, note_hi: "टूटे या फँसे हुए दाँत" }
+        - { item: Wisdom tooth, item_hi: "अक़्ल दाढ़", price: "₹2,000 – ₹4,000", note: You may need an X-ray first, note_hi: "पहले एक्स-रे की ज़रूरत पड़ सकती है" }
+
+- id: dentures
+  name: Full set of dentures
+  name_hi: "पूरे नक़ली दाँत (डेंचर)"
+  per_hi: "दोनों जबड़े"
+  page: denture.html
+  headline: "₹16,000"
+  per: both jaws
+  board: true
+  blurb: Partial, complete and flexible dentures, usually ready in 3 to 5 days.
+  blurb_hi: "आंशिक, पूरे और लचीले डेंचर, आम तौर पर 3 से 5 दिन में तैयार।"
+  groups:
+    - title: Dentures
+      title_hi: "नक़ली दाँत (डेंचर)"
+      rows:
+        - { item: Partial denture, item_hi: "आंशिक डेंचर", price: "₹1,000", note: Per missing tooth, note_hi: "जितने दाँत नहीं हैं, हर दाँत का" }
+        - { item: "Complete denture, both jaws", item_hi: "पूरा डेंचर, दोनों जबड़े", price: "₹16,000" }
+        - { item: "Flexible complete denture, both jaws", item_hi: "लचीला (फ़्लेक्सिबल) पूरा डेंचर, दोनों जबड़े", price: "₹18,000" }
+
+- id: implants
+  name: Dental implant
+  name_hi: "डेंटल इम्प्लांट"
+  per_hi: "प्रति दाँत"
+  page: implant.html
+  headline: "from ₹25,000"
+  per: per tooth
+  board: true
+  blurb: A fixed replacement for a missing tooth that doesn't touch the teeth beside it.
+  blurb_hi: "निकले हुए दाँत की जगह पक्का लगा दाँत, जो पास के दाँतों को नहीं छूता।"
+  groups:
+    - title: One missing tooth
+      title_hi: "एक दाँत के लिए इम्प्लांट"
+      rows:
+        - { item: "Implant and surgery", item_hi: "इम्प्लांट और ऑपरेशन", price: "₹18,000 – ₹35,000" }
+        - { item: Abutment (the connector), item_hi: "एबटमेंट (जोड़ने वाला हिस्सा)", price: "₹4,000 – ₹8,000" }
+        - { item: Crown, item_hi: "कैप", price: "from ₹6,000", note: Depends on the material below, note_hi: "नीचे दिए मटीरियल पर निर्भर" }
+        - { item: Usual total, item_hi: "आम तौर पर कुल ख़र्च", price: "₹25,000 – ₹60,000+", total: true }
+    - title: Crown on an implant
+      title_hi: "इम्प्लांट पर कैप"
+      rows:
+        - { item: Metal-ceramic (PFM), item_hi: "मेटल-सिरेमिक (PFM)", price: "₹6,000 – ₹10,000", note: "Strong and economical", note_hi: "मज़बूत और किफ़ायती" }
+        - { item: Zirconia, item_hi: "ज़िरकोनिया", price: "₹12,000 – ₹18,000", note: "Metal-free, very strong", note_hi: "बिना मेटल, बहुत मज़बूत" }
+        - { item: E-max, item_hi: "ई-मैक्स (E-max)", price: "₹14,000 – ₹22,000", note: "Most natural for front teeth", note_hi: "आगे के दाँतों पर सबसे क़ुदरती" }
+    - title: Bridge on two implants
+      title_hi: "दो इम्प्लांट पर ब्रिज"
+      rows:
+        - { item: Two implants, item_hi: "दो इम्प्लांट", price: "₹35,000 – ₹70,000" }
+        - { item: Two abutments, item_hi: "दो एबटमेंट", price: "₹8,000 – ₹16,000" }
+        - { item: Three-tooth bridge, item_hi: "तीन दाँत का ब्रिज", price: "₹20,000 – ₹40,000" }
+        - { item: Usual total, item_hi: "आम तौर पर कुल ख़र्च", price: "₹60,000 – ₹1,20,000+", total: true }
+    - title: Full arch of fixed teeth
+      title_hi: "पूरे जबड़े के पक्के लगे दाँत"
+      rows:
+        - { item: "All-on-4, one jaw", item_hi: "All-on-4, एक जबड़ा", price: "₹1,80,000 – ₹3,00,000" }
+        - { item: "All-on-6, one jaw", item_hi: "All-on-6, एक जबड़ा", price: "₹2,50,000 – ₹4,00,000" }
+        - { item: "All-on-4, both jaws", item_hi: "All-on-4, दोनों जबड़े", price: "₹3,50,000 – ₹6,00,000+" }
+    - title: Extra procedures, only if needed
+      title_hi: "दूसरी प्रक्रियाएँ, सिर्फ़ ज़रूरत पड़ने पर"
+      rows:
+        - { item: Bone graft, item_hi: "बोन ग्राफ़्ट (हड्डी बढ़ाना)", price: "₹5,000 – ₹25,000" }
+        - { item: Sinus lift, item_hi: "साइनस लिफ़्ट", price: "₹15,000 – ₹35,000" }
+        - { item: Ridge expansion, item_hi: "रिज एक्सपैंशन (हड्डी चौड़ी करना)", price: "₹8,000 – ₹20,000" }
+        - { item: PRF healing treatment, item_hi: "PRF (घाव भरने में मदद के लिए)", price: "₹2,000 – ₹4,000" }
+
+- id: bridge
+  name: Dental bridge
+  name_hi: "डेंटल ब्रिज"
+  page: implant-vs-bridge.html
+  headline: "from ₹8,000"
+  per: three-tooth bridge
+  per_hi: "तीन दाँत का ब्रिज"
+  groups:
+    - title: Three-tooth bridge on natural teeth
+      title_hi: "अपने दाँतों पर तीन दाँत का ब्रिज"
+      rows:
+        - { item: Metal-ceramic (PFM), item_hi: "मेटल-सिरेमिक (PFM)", price: "₹8,000 – ₹15,000" }
+        - { item: Zirconia, item_hi: "ज़िरकोनिया", price: "₹18,000 – ₹25,000" }
+
+- id: braces
+  name: Braces
+  name_hi: "ब्रेसेस"
+  per_hi: "दोनों जबड़े"
+  page: braces.html
+  headline: "from ₹30,000"
+  per: both jaws
+  board: true
+  blurb: Metal, ceramic and self-ligating braces, and clear aligners.
+  blurb_hi: "मेटल, सिरेमिक और सेल्फ़-लाइगेटिंग ब्रेसेस, और क्लियर अलाइनर।"
+  groups:
+    - title: Braces and aligners, both jaws
+      title_hi: "ब्रेसेस और अलाइनर, दोनों जबड़े"
+      rows:
+        - { item: Metal braces, item_hi: "मेटल ब्रेसेस", price: "₹30,000 – ₹60,000" }
+        - { item: Ceramic braces, item_hi: "सिरेमिक ब्रेसेस", price: "₹50,000 – ₹80,000" }
+        - { item: Self-ligating braces, item_hi: "सेल्फ़-लाइगेटिंग ब्रेसेस", price: "₹60,000 – ₹90,000" }
+        - { item: Clear aligners, item_hi: "क्लियर अलाइनर", price: "₹70,000 – ₹2,50,000" }
+    - title: Visits and retainers
+      title_hi: "विज़िट और रिटेनर"
+      rows:
+        - { item: "Adjustment visit, metal braces", item_hi: "कसवाने की विज़िट, मेटल ब्रेसेस", price: "₹500 – ₹1,000" }
+        - { item: "Adjustment visit, ceramic or self-ligating", item_hi: "कसवाने की विज़िट, सिरेमिक या सेल्फ़-लाइगेटिंग", price: "₹800 – ₹1,200" }
+        - { item: Retainers after braces, item_hi: "ब्रेसेस के बाद रिटेनर", price: "₹2,000 – ₹6,000" }
+        - { item: Retainers after aligners, item_hi: "अलाइनर के बाद रिटेनर", price: "₹3,000 – ₹8,000" }
+        - { item: Extra aligner sets, item_hi: "अलाइनर के और सेट", price: "₹10,000 – ₹40,000" }
+    - title: Other costs, only if needed
+      title_hi: "दूसरे ख़र्च, सिर्फ़ ज़रूरत पड़ने पर"
+      rows:
+        - { item: "X-rays, photos and models", item_hi: "एक्स-रे, फ़ोटो और दाँतों के मॉडल", price: "₹1,000 – ₹3,000" }
+        - { item: Space maintainer, item_hi: "स्पेस मेंटेनर (दाँत की जगह बचाने के लिए)", price: "₹2,000 – ₹6,000" }
+        - { item: Headgear and similar, item_hi: "हेडगियर या ऐसी दूसरी चीज़", price: "₹1,000 – ₹5,000" }
+        - { item: Loose wire or sore spot, item_hi: "ढीला तार या चुभने वाली जगह", price: "₹300 – ₹1,000" }
+
+- id: full-mouth
+  name: Full mouth rehabilitation
+  name_hi: "पूरे मुँह का इलाज"
+  page: full-mouth-rehabilitation.html
+  headline: Planned for you
+  per: ""
+  blurb: One plan that brings several treatments together when many teeth need work.
+  blurb_hi: "कई दाँतों में काम हो, तो सारे इलाज की एक ही योजना।"
+  uses: [scaling, extraction, root-canal, post-core, crowns, dentures, implants]

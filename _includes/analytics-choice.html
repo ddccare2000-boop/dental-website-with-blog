@@ -1,0 +1,6 @@
+{% if jekyll.environment == "production" and page.sitemap != false %}
+<div class="wrap analytics-setting" hidden data-analytics-site="{{ site.url }}">
+<button type="button" aria-pressed="false" aria-describedby="analytics-note">{% if hi %}Google Analytics की अनुमति{% else %}Allow Google Analytics{% endif %} · <span aria-hidden="true" data-choice></span></button>
+<p id="analytics-note">{% if hi %}वैकल्पिक कुकी से पता चलता है कि कौन से पेज पढ़े जाते हैं।{% else %}Optional cookies help us see which pages people read.{% endif %}</p>
+</div>
+{% endif %}

@@ -1,0 +1,1 @@
+{%- capture ra -%}{%- include time-hi.html t=include.from -%}{%- endcapture -%}{%- capture rb -%}{%- include time-hi.html t=include.to -%}{%- endcapture -%}{%- assign rx = ra | strip | split: " " -%}{%- assign ry = rb | strip | split: " " -%}{{ rx[0] }} {{ rx[1] }} से {% unless rx[0] == ry[0] %}{{ ry[0] }} {% endunless %}{{ ry[1] }}{% unless include.short %} बजे{% endunless -%}

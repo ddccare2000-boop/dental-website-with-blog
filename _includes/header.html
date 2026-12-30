@@ -1,0 +1,62 @@
+{%- assign c = site.data.clinic -%}
+<a class="skip" href="#main">{% if hi %}सीधे जानकारी पर जाएँ{% else %}Skip to the main content{% endif %}</a>
+<header class="site-header" id="site-header">
+<div class="header-inner">
+<a class="brand"{% if hi %} lang="en-IN"{% endif %} href="{{ nav_root }}index.html">{% include icon.html name="tooth" %}<span>Deeksha <span class="brand-2">Dental Care</span></span></a>
+<nav class="site-nav" aria-label="{% if hi %}मेनू{% else %}Main{% endif %}">
+<button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">{% include icon.html name="menu" %}{% if hi %}मेनू{% else %}Menu{% endif %}</button>
+<ul id="site-menu" class="site-menu" popover="auto">
+{%- for m in site.data.menu %}
+{%- assign to = m.page %}{% if hi and m.page_hi %}{% assign to = m.page_hi %}{% endif %}
+{%- capture here %}{% if hi %}/hi{% endif %}/{{ to }}{% endcapture %}
+<li><a href="{{ nav_root }}{{ to }}"{% if page.url == here %} aria-current="page"{% elsif page.section == to %} aria-current="true"{% endif %}>{% if hi %}{{ m.name_hi }}{% else %}{{ m.name }}{% endif %}</a></li>
+{%- endfor %}
+</ul>
+</nav>
+{% if hi -%}
+<a class="lang-link" lang="en-IN" hreflang="en-IN" href="..{{ twin }}">English</a>
+{%- elsif twin != "" -%}
+<a class="lang-link" lang="hi" hreflang="hi" href="{{ twin | remove_first: "/" }}">हिन्दी</a>
+{%- else -%}
+<a class="lang-link" lang="hi" hreflang="hi" href="{{ nav_root }}hi/{{ page.hindi }}">हिन्दी</a>
+{%- endif %}
+<a class="header-call" href="tel:{{ c.phone_link }}">{% include icon.html name="phone" %}{{ c.phone }}</a>
+</div>
+</header>
+<script>
+// Show the menu in a row when it fits, and behind the Menu button when it doesn't.
+(function(){
+var header=document.getElementById("site-header"),row=header.firstElementChild,menu=document.getElementById("site-menu"),last=0;
+// Older browsers need an explicit disclosure instead of the native popover.
+if(!menu.showPopover){
+  var button=header.querySelector(".menu-button");
+  function toggle(open){button.setAttribute("aria-expanded",String(open))}
+  toggle(false);
+  button.addEventListener("click",function(){toggle(button.getAttribute("aria-expanded")!=="true")});
+  document.addEventListener("click",function(e){if(!button.contains(e.target))toggle(false)});
+  document.addEventListener("focusin",function(e){if(!button.parentElement.contains(e.target))toggle(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&button.getAttribute("aria-expanded")==="true"){toggle(false);button.focus()}
+  });
+}
+var large=window.matchMedia("(min-width: 56rem)");
+function fit(){
+if(!large.matches){
+  if(header.classList.contains("is-wide")){
+    header.classList.remove("is-wide");
+    menu.setAttribute("popover","auto");
+  }
+  last=0;
+  return;
+}
+var width=header.clientWidth;
+if(!header.classList.contains("is-wide")&&last&&width<=last)return;
+last=width;
+menu.removeAttribute("popover");
+header.classList.add("is-wide");
+if(row.scrollWidth>row.clientWidth){header.classList.remove("is-wide");menu.setAttribute("popover","auto")}
+}
+fit();
+if(window.ResizeObserver){var watch=new ResizeObserver(fit);watch.observe(header);watch.observe(menu)}else{window.addEventListener("resize",fit)}
+})();
+</script>

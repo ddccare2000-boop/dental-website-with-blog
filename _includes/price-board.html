@@ -1,0 +1,9 @@
+{%- comment -%} Every treatment and its starting price, linked to the full table lower down. {%- endcomment -%}
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- else -%}{%- assign hi = false -%}{%- endif -%}
+<nav class="price-board" aria-label="{% if hi %}एक नज़र में ख़र्च{% else %}Prices at a glance{% endif %}">
+<ul>
+{%- for p in site.data.prices %}
+<li><a href="{% if p.groups %}#{{ p.id }}{% else %}{{ p.page }}{% endif %}"><span class="niche">{% include art.html name=p.id %}</span><span class="board-name">{% if hi %}{{ p.name_hi }}{% else %}{{ p.name }}{% endif %}{% if p.per and p.per != "" %}<span class="board-per">{% if hi %}{{ p.per_hi }}{% else %}{{ p.per }}{% endif %}</span>{% endif %}</span><span class="board-price">{% if hi %}{% include price-hi.html h=p.headline %}{% else %}{{ p.headline }}{% endif %}</span></a></li>
+{%- endfor %}
+</ul>
+</nav>

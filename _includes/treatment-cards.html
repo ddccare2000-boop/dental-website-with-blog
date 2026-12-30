@@ -1,0 +1,24 @@
+{%- comment -%} Treatments as a row of windows, in the language of the page. Options: list=home or list=all, blurbs=true, heading=h2 {%- endcomment -%}
+{%- assign tag = include.heading | default: "strong" -%}
+{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- else -%}{%- assign hi = false -%}{%- endif -%}
+<ul class="windows{% if include.blurbs %} windows-wide{% endif %}">
+{%- for p in site.data.prices %}
+{%- assign show = p.board %}{% if include.list == "all" %}{% assign show = p.blurb %}{% endif %}
+{%- if show %}
+<li><{% if p.page %}a href="{{ p.page }}"{% else %}div{% endif %} class="window">
+<span class="niche">{% include art.html name=p.id %}</span>
+<{{ tag }} class="window-name">{% if hi %}{{ p.name_hi }}{% else %}{{ p.name }}{% endif %}</{{ tag }}>
+{%- if include.blurbs %}<span class="window-about">{% if hi %}{{ p.blurb_hi }}{% else %}{{ p.blurb }}{% endif %}</span>{% endif %}
+<span class="window-price">{% if hi %}{% include price-hi.html h=p.headline %}{% else %}{{ p.headline }}{% endif %}</span>
+{%- if hi %}{% if p.per_hi and p.per_hi != "" %} <span class="window-per">{{ p.per_hi }}</span>{% endif %}{% elsif p.per != "" %} <span class="window-per">{{ p.per }}</span>{% endif %}
+</{% if p.page %}a{% else %}div{% endif %}></li>
+{%- endif %}{% endfor %}
+{%- if include.list == "all" %}
+<li><a href="{% if hi %}#hi-child{% else %}kids-dental.html{% endif %}" class="window">
+<span class="niche">{% include art.html name="child" %}</span>
+<{{ tag }} class="window-name">{% if hi %}बच्चों के दाँत{% else %}Children's teeth{% endif %}</{{ tag }}>
+<span class="window-about">{% if hi %}पहले दाँत से लेकर ब्रेसेस तक, हर उम्र के लिए जाँच, फ़िलिंग और सलाह।{% else %}Check-ups, fillings and advice for every age, from the first tooth to braces.{% endif %}</span>
+<span class="window-price">{% include visit-cost.html show="fee" %}</span> <span class="window-per">{% if hi %}परामर्श{% else %}consultation{% endif %}</span>
+</a></li>
+{%- endif %}
+</ul>

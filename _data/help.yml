@@ -1,0 +1,53 @@
+# "WHAT'S BOTHERING YOU?" LINKS on the English and Hindi home pages
+# "page_hi" is only needed when the Hindi link goes somewhere else.
+# "art" is the drawing, from _includes/art.html.
+- name: Toothache
+  name_hi: दाँत में दर्द
+  note: What helps now, and when to hurry
+  note_hi: अभी क्या करें, और कब जल्दी करें
+  page: post-dant-dard.html
+  art: ache
+- name: Knocked-out tooth
+  name_hi: दाँत टूटकर निकल गया
+  note: First aid, step by step
+  note_hi: सबसे पहले क्या करें
+  page: knocked-out-tooth.html
+  art: knocked-out
+- name: Chipped tooth or cavity
+  name_hi: दाँत टूटा है या कीड़ा लगा है
+  note: Tooth-coloured fillings
+  note_hi: दाँत के रंग की फ़िलिंग
+  page: composite.html
+  art: chipped
+- name: One missing tooth
+  name_hi: एक दाँत नहीं है
+  note: Implant or bridge, compared
+  note_hi: इम्प्लांट या ब्रिज
+  page: implant-vs-bridge.html
+  art: gap
+  page_hi: treatments.html#hi-bridge
+- name: Several missing teeth
+  name_hi: कई दाँत नहीं हैं
+  note: Dentures and what they cost
+  note_hi: नक़ली दाँत और उनका ख़र्च
+  page: denture.html
+  art: gaps
+- name: Bleeding gums or stains
+  name_hi: मसूड़ों से ख़ून या दाँतों पर दाग़
+  note: Scaling and cleaning
+  note_hi: स्केलिंग और सफ़ाई
+  page: scaling.html
+  art: bleeding
+- name: Crooked teeth
+  name_hi: टेढ़े-मेढ़े दाँत
+  note: Braces and clear aligners
+  note_hi: ब्रेसेस और क्लियर अलाइनर
+  page: braces.html
+  art: crooked
+- name: My child's teeth
+  name_hi: बच्चे के दाँत
+  note: What to do at each age
+  note_hi: कब दिखाएँ और कैसे देखभाल करें
+  page: kids-dental.html
+  art: child
+  page_hi: treatments.html#hi-child
